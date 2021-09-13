@@ -9,5 +9,9 @@
 * Configured the redundant virtual address for the LAN gateway interfaces of VyOS1 and VYyOS2
 * Redundant WAN interface is now set to port forward HTTP and SSH to Web01's LAN
 * Edited sshd.conf to disallow root login via SSH on Web01
-### The Problem
+### Problem #1
 I couldn't figure out how to actually connect LAN to the internet. Web01 and Xubuntu-LAN were both able to ping 10.0.5.1, 5.2, 5.3, 10.0.17.27, 17.87, and 17.117. They are not able to ping 10.0.17.2 ATM. Because of this, I've been unable to configure MFA on Web01 since it requires downloading things from the internet.
+## 09/12/2021
+* I ended up figuring out the answer to problem #1 which was that I was still missing some configuration in my VyOS settings that did end up letting LAN reach the internet. The second problem was getting LAN to reach WAN.
+## 09/13/2021
+* This ended up being solved by simply doing `systemctl restart network` for Web01. Still no defined answer why it required that to happen, but it probably had something to do with editing the `firewall-cmd` or `nmtui`.
