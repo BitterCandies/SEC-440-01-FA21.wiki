@@ -15,3 +15,16 @@ I couldn't figure out how to actually connect LAN to the internet. Web01 and Xub
 * I ended up figuring out the answer to problem #1 which was that I was still missing some configuration in my VyOS settings that did end up letting LAN reach the internet. The second problem was getting LAN to reach WAN.
 ## 09/13/2021
 * This ended up being solved by simply doing `systemctl restart network` for Web01. Still no defined answer why it required that to happen, but it probably had something to do with editing the `firewall-cmd` or `nmtui`.
+* Added 80/tcp, http, ssh, and 22/tcp to the web01 firewall permanently.
+* Installed the MFA. It took a bit to properly configure it. [This](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7) is the guide I used.
+### MFA on CentOS7
+* Install the EPEL repo
+* Install google-authenticator
+* Go to the main user account (in this case tao) and, not in root, use the `google-authenticator` to set up. Say yes to the first prompt.
+* I had to use the given link instead of scanning the QR Code to set up the google authenticator for this account.
+* Yes, Yes, No, Yes.
+* Edit `/etc/pam.d/sshd`. Add `auth required pam_google_authenticator.so` to the bottom of the file.
+* Edit `/etc/ssh/sshd_config`. Find `ChallengeResponseAuthentication` and switch it from no to yes. 
+* The source tells us to comment out a line in pam and then add one in ssh but that didn't work for me and these settings gave me the correct results.
+* `systemctl restart sshd`.
+* Test ssh.
