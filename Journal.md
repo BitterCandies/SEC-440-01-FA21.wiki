@@ -38,3 +38,5 @@ I couldn't figure out how to actually connect LAN to the internet. Web01 and Xub
 * Configured VyOS1 and VyOS2 for 6.0 gateway redundancy.
 * Configured ha01 and ha02 for 6.0 redundancy via keepalived.
 * Configured ha01 and ha02 for load-balancing for web01 and web02 via Nginx.
+
+# NEEDS THE NETPLAN IP CONFIGURATION, NGINX LOAD-BALANCER CONFIGURATION, AND THE KEEPALIVED CONFIGURATION
