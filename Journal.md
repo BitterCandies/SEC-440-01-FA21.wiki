@@ -16,6 +16,8 @@ I couldn't figure out how to actually connect LAN to the internet. Web01 and Xub
 ## 09/13/2021
 * This ended up being solved by simply doing `systemctl restart network` for Web01. Still no defined answer why it required that to happen, but it probably had something to do with editing the `firewall-cmd` or `nmtui`.
 * Added 80/tcp, http, ssh, and 22/tcp to the web01 firewall permanently.
+* Edited the VyOS configurations to include a little bit more and ensure connection between LAN, WAN, and the internet.
+* Edited Web01's DNS Servers to include the base IPs for the redundant routers.
 * Installed the MFA. It took a bit to properly configure it. [This](https://www.digitalocean.com/community/tutorials/how-to-set-up-multi-factor-authentication-for-ssh-on-centos-7) is the guide I used.
 ### MFA on CentOS7
 * Install the EPEL repo
