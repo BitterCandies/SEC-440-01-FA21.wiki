@@ -38,5 +38,21 @@ I couldn't figure out how to actually connect LAN to the internet. Web01 and Xub
 * Configured VyOS1 and VyOS2 for 6.0 gateway redundancy.
 * Configured ha01 and ha02 for 6.0 redundancy via keepalived.
 * Configured ha01 and ha02 for load-balancing for web01 and web02 via Nginx.
-
-# NEEDS THE NETPLAN IP CONFIGURATION, NGINX LOAD-BALANCER CONFIGURATION, AND THE KEEPALIVED CONFIGURATION
+### Configuration Files for the HA0# Machines
+* [IP Netplan Configuration](https://github.com/BitterCandies/SEC-440-01-FA21/blob/main/00-installer-config.yaml)
+* [KeepAliveD Configuration](https://github.com/BitterCandies/SEC-440-01-FA21/blob/main/keepalived.conf)
+* [Nginx Load-Balancer Configuration](https://github.com/BitterCandies/SEC-440-01-FA21/blob/main/load-balancer.conf)
+### The following links were used to guide me in this process
+* [How to Use the Netplan Networking Configuration Tool on Linux](https://www.linux.com/topic/distributions/how-use-netplan-network-configuration-tool-linux/)
+* [Using the History Command](https://mediatemple.net/community/products/dv/204404624/using-the-history-command) (This one was just useful to make sure I was keeping track of the progress between Ha01 and Ha02)
+* [How to Setup IP Failover with KeepAlived on Ubuntu & Debian](https://tecadmin.net/setup-ip-failover-on-ubuntu-with-keepalived/)
+* [How to configure load balancing using Nginx](https://upcloud.com/community/tutorials/configure-load-balancing-nginx/)
+* ["http" directive is not allowed here](https://stackoverflow.com/questions/43643829/nginx-emerg-http-directive-is-not-allowed-here-in-etc-nginx-sites-enabled) (I ran into a problem while restarting Nginx following the other instructions. It was because the nginx.conf already contains the http stuff, which already points to conf.d. This meant that the code would end up being)
+```
+http {
+   http {
+      foo
+   }
+}
+```
+So it just helped me figure it out.
