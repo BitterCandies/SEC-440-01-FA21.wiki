@@ -33,7 +33,7 @@ I couldn't figure out how to actually connect LAN to the internet. Web01 and Xub
 ## 09/18/2021
 * Configured Web02 to have httpd, ip address, admin user tao, dns, gateway, hostname. Added http and 80/tcp to the firewall permanently. Similarly added multiple name servers of 5.1, 5.2, and 5.3. 
 * Configured VyOS1 to take OPT 10.0.6.2 for an ip. This includes adding 6.0 as a masquerade nat source rule 12 and adding it as an allow-from and listen-address for dns forwarding. 
-* Configured ha01 by adding admin user tao and edited 00-installer-config.yaml to add the network configurations found here. Then used `netplan apply` to apply these configurations. Changed the hostname as well.
+* Configured ha01 by adding admin user tao and edited 00-installer-config.yaml to add the network configurations. Then used `netplan apply` to apply these configurations. Changed the hostname as well.
 * Configured VyOS2 and ha02 the exact same as their respective twins (with respective changes).
 * Configured VyOS1 and VyOS2 for 6.0 gateway redundancy.
 * Configured ha01 and ha02 for 6.0 redundancy via keepalived.
