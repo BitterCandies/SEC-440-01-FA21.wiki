@@ -59,3 +59,4 @@ So it just helped me figure it out.
 
 ## 10/04/2021
 * Configured u1, u2, and u3. Gave all of them respective hostnames, LAN IPs, admin user tao, and deleted champuser. (adduser)
+* Accidentally thought that 5.0/24 wouldn't need nat masquerading, but it does. Corrected that.
