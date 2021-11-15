@@ -14,6 +14,6 @@
 | Web02 | LAN | 10.0.5.101
 | Ha01 | OPT | 10.0.6.11 | Virtual Address 10.0.6.10
 | Ha02 | OPT | 10.0.6.12 | Virtual Address 10.0.6.10
-| u1 | LAN | 10.0.5.201 |
-| u2 | LAN | 10.0.5.202 |
-| u3 | LAN | 10.0.5.203
+| u1 | LAN | 10.0.5.201 | Virtual Address 10.0.5.210
+| u2 | LAN | 10.0.5.202 | Virtual Address 10.0.5.210
+| u3 | LAN | 10.0.5.203 | Virtual Address 10.0.5.210
