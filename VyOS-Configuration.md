@@ -69,5 +69,6 @@ set system login user tao authentication plaintext-password {password}
 |-|-|-|-|
 | Network Adapter 1 | eth0 | WAN | 10.0.17.27
 | Network Adapter 2 | eth1 | LAN | 10.0.5.2
+| Network Adapter 3 | eth2 | OPT | 10.0.6.2
 
 The settings are different respectively for VyOS2.
