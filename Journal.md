@@ -67,5 +67,4 @@ So it just helped me figure it out.
 * Updated the VyOS1 configuration to reflect the loss of VyOS2 and any redundancy or forwarding settings.
 * Updated any respective vms that I'm keeping to reflect the loss and update of VyOS2 and VyOS1.
 * Configured Rocky01 to have its ip address, gateway, dns, custom host-name, and a personal admin user (tao).
-* Completed VM Cleanup.
 * As such, the VyOS Configuration on the wiki and the inventory have both been updated to reflect the new inventory.
