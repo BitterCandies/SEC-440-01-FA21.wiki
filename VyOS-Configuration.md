@@ -1,4 +1,39 @@
-The following is about the same for both VyOS configurations because of redundancy requiring consistency across the two. This is the **current** configuration for VyOS1 specifically.
+**New Current VyOS Configuration:**
+
+```
+set interfaces ethernet eth0 address 10.0.17.27/24
+set interfaces ethernet eth0 description WAN
+set interfaces ethernet eth1 address 10.0.5.1/24
+set interfaces ethernet eth1 description LAN
+set interfaces ethernet eth2 address 10.0.6.1/24
+set interfaces ethernet eth2 description OPT
+
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 10.0.5.0/24
+set nat source rule 10 translation address masquerade
+set nat source rule 12 outbound-interface eth0
+set nat source rule 12 source address 10.0.6.0/24
+set nat source rule 12 translation address masquerade
+
+set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+
+set service dns forwarding allow-from 10.0.5.0/24
+set service dns forwarding allow-from 10.0.17.0/24
+set service dns forwarding allow-from 10.0.6.0/24
+set service dns forwarding listen-address 10.0.5.1
+set service dns forwarding listen-address 10.0.17.27
+set service dns forwarding listen-address 10.0.6.1
+set service dns forwarding system
+
+set service ssh listen-address 10.0.5.1
+
+set system host-name tao-vyos01
+set system name-server 10.0.17.2
+set system login user tao
+set system login user tao authentication plaintext-password {password}
+```
+
+The following is about the same for both VyOS configurations because of redundancy requiring consistency across the two. This is the **old** configuration for VyOS1 specifically.
 
 ```
 set high-availability vrrp group wangroup17 interface eth0
