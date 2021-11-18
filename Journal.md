@@ -61,3 +61,10 @@ So it just helped me figure it out.
 * Configured u1, u2, and u3. Gave all of them respective hostnames, LAN IPs, admin user tao, and deleted champuser. (adduser)
 * Accidentally thought that 5.0/24 wouldn't need nat masquerading, but it does. Corrected that.
 * Snapshots were created at the time for u1, u2, and u3.
+
+## 11/18/2021
+* Renamed the HA machines, web machines, u# machines and vyos2 to delete them (for now).
+* Updated the VyOS1 configuration to reflect the loss of VyOS2 and any redundancy or forwarding settings.
+* Updated any respective vms that I'm keeping to reflect the loss and update of VyOS2 and VyOS1.
+* Configured Rocky01 to have its ip address, gateway, dns, custom host-name, and a personal admin user (tao).
+* Completed VM Cleanup.
