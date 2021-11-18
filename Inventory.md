@@ -1,4 +1,14 @@
+| System | Network | IP | Notes |
+|-|-|-|-|
+| [VyOS1](https://github.com/BitterCandies/SEC-440-01-FA21/wiki/VyOS-Configuration) | WAN | 10.0.17.27 | |
+| VyOS1 | LAN | 10.0.5.1 | |
+| VyOS1 | OPT | 10.0.6.1 | |
+| Mgmt01 | LAN | 10.0.5.10 | |
+| Xubuntu-LAN | LAN | 10.0.5.6 | |
+| Xubuntu-WAN | SEC440-WAN | 10.0.17.57 | |
+| rocky01 | OPT | 10.0.6.100 | |
 
+The following is the old Inventory
 | System | Network | IP | Notes |
 |-|-|-|-|
 | Xubuntu-WAN | SEC440-WAN | 10.0.17.57
