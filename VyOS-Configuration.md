@@ -37,6 +37,10 @@ set nat destination rule 12 inbound-interface eth0
 set nat destination rule 12 protocol tcp
 set nat destination rule 12 translation address 10.0.5.100
 
+set nat source rule 10 outbound-interface eth0
+set nat source rule 10 source address 10.0.5.0/24
+set nat source rule 10 translation address masquerade
+
 set nat source rule 12 outbound-interface eth0
 set nat source rule 12 source address 10.0.6.0/24
 set nat source rule 12 translation address masquerade
