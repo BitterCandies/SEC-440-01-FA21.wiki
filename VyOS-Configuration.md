@@ -8,6 +8,13 @@ set interfaces ethernet eth1 description LAN
 set interfaces ethernet eth2 address 10.0.6.1/24
 set interfaces ethernet eth2 description OPT
 
+set nat destination rule 10 description "PortForward HTTP from WAN to OPT"
+set nat destination rule 10 destination port 80
+set nat destination rule 10 inbound-interface eth0
+set nat destination rule 10 protocol tcp
+set nat destination rule 10 translation address 10.0.6.100
+set nat destination rule 10 translation port 80
+
 set nat source rule 10 outbound-interface eth0
 set nat source rule 10 source address 10.0.5.0/24
 set nat source rule 10 translation address masquerade
