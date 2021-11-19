@@ -67,4 +67,7 @@ So it just helped me figure it out.
 * Updated the VyOS1 configuration to reflect the loss of VyOS2 and any redundancy or forwarding settings.
 * Updated any respective vms that I'm keeping to reflect the loss and update of VyOS2 and VyOS1.
 * Configured Rocky01 to have its ip address, gateway, dns, custom host-name, and a personal admin user (tao).
+* Installed nginx with guidance from [this](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-centos-7).
+* Rocky01 had the same problem as web01 and web02. I used `systemctl restart NetworkManager` because Rhel 8/CentOS 8 do not have the normal Network.service. 
+* Then I used `ifup ens192` which returned with Connection successfully activated. I wasn't sure what that meant, and still am not but I got it to connect to the internet.
 * As such, the VyOS Configuration on the wiki and the inventory have both been updated to reflect the new inventory.
