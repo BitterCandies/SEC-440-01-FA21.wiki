@@ -74,7 +74,6 @@ So it just helped me figure it out.
 
 ## 11/22/2021
 * Started the wireguard lab, which included following the lab instructions in the sample documentation. This took a step by step of going through the AWS website. The instructions are not very clear, although I'm unsure whether that is purposeful or not (for challenge reasons). 
-* To be specific, there is the occasional outdated IP. 
 * The connection between 101.1 and 101.2 has been iffy at best, and I'm unsure what is causing the problem but sometimes they can't ping each other and sometimes they can. I initially thought I simply had to repeat the 
 
 `ip link set wg0 up` 
