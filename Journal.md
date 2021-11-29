@@ -83,6 +83,8 @@ on both machines, or maybe the
 `wg set wg0 peer [publickey] allowed-ips [ip] endpoint [ip:port]` 
 
 command that it says to do to configure the boxes as each other's peers. I have not found a conclusion as to whether repeating those commands helps with the possible connection issues. 
+
+## 11/29/2021
 * I had encountered the connection issue when attempting the Connectivity Test of ssh'ing from AWS to the xubuntu-lan box, but it appeared to magically fix itself as I re-checked the wg0.conf's and the other commands that I input before the test. I was successful also in the xubuntu-lan to aws-peer arbitrary port connection. I am now struggling more with the xubuntu-lan forwarding of rocky1. The instructions are less clear for this only because it says:
 
 * "on xubuntu-lan create a post up and down rules" and then it says what to input. However, checking the final wg0.conf's shows that the rules should also be on the aws-peer. I just don't think those instructions are very clear. It should just say "on both boxes" if it's supposed to be on both boxes.
