@@ -71,3 +71,19 @@ So it just helped me figure it out.
 * Rocky01 had the same problem as web01 and web02. I used `systemctl restart NetworkManager` because Rhel 8/CentOS 8 do not have the normal Network.service. 
 * Then I used `ifup ens192` which returned with Connection successfully activated. I wasn't sure what that meant, and still am not but I got it to connect to the internet.
 * As such, the VyOS Configuration on the wiki and the inventory have both been updated to reflect the new inventory.
+
+## 11/22/2021
+* Started the wireguard lab, which included following the lab instructions in the sample documentation. This took a step by step of going through the AWS website. The instructions are not very clear, although I'm unsure whether that is purposeful or not (for challenge reasons). 
+* To be specific, there is the occasional outdated IP. 
+* The connection between 101.1 and 101.2 has been iffy at best, and I'm unsure what is causing the problem but sometimes they can't ping each other and sometimes they can. I initially thought I simply had to repeat the 
+
+`ip link set wg0 up` 
+
+on both machines, or maybe the 
+
+`wg set wg0 peer [publickey] allowed-ips [ip] endpoint [ip:port]` 
+
+command that it says to do to configure the boxes as each other's peers. I have not found a conclusion as to whether repeating those commands helps with the possible connection issues. 
+* I had encountered the connection issue when attempting the Connectivity Test of ssh'ing from AWS to the xubuntu-lan box, but it appeared to magically fix itself as I re-checked the wg0.conf's and the other commands that I input before the test. I was successful also in the xubuntu-lan to aws-peer arbitrary port connection. I am now struggling more with the xubuntu-lan forwarding of rocky1. The instructions are less clear for this only because it says:
+
+* "on xubuntu-lan create a post up and down rules" and then it says what to input. However, checking the final wg0.conf's shows that the rules should also be on the aws-peer. I just don't think those instructions are very clear. It should just say "on both boxes" if it's supposed to be on both boxes.
