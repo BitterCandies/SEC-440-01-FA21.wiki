@@ -1,5 +1,7 @@
 ### MACsec - Colton Hulce & Tao Zimmerman
 
+[Demonstration Video](https://drive.google.com/file/d/1L_e__eaHkOHdfZD4XxqcgVskicSg0g-0/view?usp=sharing)
+
 For the network privacy project, we chose to learn about MACsec and then implement it on two linux machines on the LAN network (Colton repurposed web01 and web02). MACsec is a protocol which utilizes a form of encryption (GCM-AES-128) to secure traffic within a network limited to those you have set up to communicate with within MACsec. 
 
 One key aspect of MACsec, is that you have to have the MAC address of both machines. During the configuration, you add the other machine's MAC address to your MACsec network, generate keys, which then have to be entered manually onto both machines, and specify MACsec IP addresses. 
