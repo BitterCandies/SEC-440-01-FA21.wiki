@@ -90,6 +90,9 @@ command that it says to do to configure the boxes as each other's peers. I have 
 * "on xubuntu-lan create a post up and down rules" and then it says what to input. However, checking the final wg0.conf's shows that the rules should also be on the aws-peer. I just don't think those instructions are very clear. It should just say "on both boxes" if it's supposed to be on both boxes.
 * I found a little mistake in aws's wg0.conf but that didn't fix the problem.
 
+### Mini 12/09/2021 Update
+* Devin looked at the wg0.conf's with me and neither of us found any problems with any of the things, but aws still couldn't curl rocky1, he simply allowed me to skip that.
+
 ## 12/09/2021
 * I took a break from the Wireguard Lab to do the SELinux Deep Dive Lab.
 * I learned about SELinux users, roles, and types (shown as, for example, `unconfined_u:object_r:user_home_dir_t:s0`). U for user, r for role, and t for type.
