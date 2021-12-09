@@ -89,3 +89,46 @@ command that it says to do to configure the boxes as each other's peers. I have 
 
 * "on xubuntu-lan create a post up and down rules" and then it says what to input. However, checking the final wg0.conf's shows that the rules should also be on the aws-peer. I just don't think those instructions are very clear. It should just say "on both boxes" if it's supposed to be on both boxes.
 * I found a little mistake in aws's wg0.conf but that didn't fix the problem.
+
+## 12/09/2021
+* I took a break from the Wireguard Lab to do the SELinux Deep Dive Lab.
+* I learned about SELinux users, roles, and types (shown as, for example, `unconfined_u:object_r:user_home_dir_t:s0`). U for user, r for role, and t for type.
+* There are also Process Contexts. User and Role are the same, but types for processes are actually called domains (still referred to with a t, however). i.e. `httpd_t`.
+* `ls -lZ` can show the SELinux Contexts for a directory.
+* `ps -efZ` can show SELinux Process Contexts.
+* Copying a file to another location will change the file's SELinux Type appropriately. Moving a file will maintain its original Type.
+* `restorecon` may be able to change the SELinux Type to the proper type (in the lab, this was used to change userhost.txt's user_home_t Type to httpd_sys_content_t.
+* One deliverable required being able to connect to an html file in a user's home directory via a web browser. 
+* This required the following steps:
+* `[user@box]$ cd /home/user/` > `[user@box]$ mkdir public_html`
+* `[user@box]$ echo 'hello' > public_html/index.html`
+* `[root@box]$ chmod 711 /home/user`
+* `[root@box]$ chmod 755 /home/user/public_html`
+* `[root@box]$ vi /etc/httpd/conf.d/userdir.conf` > edit `UserDir disabled` change to `UserDir enabled` > uncomment `UserDir public_html`
+* `[root@box]$ setsebool httpd_enable_homedirs on -P`
+* `[root@box]$ semanage fcontext -a -t httpd_sys_content_t -s unconfined_u /home/user/public_html`
+* `[root@box]$ semanage fcontext -a -t httpd_sys_content_t -s unconfined_u /home/user/public_html/index.html`
+* `[root@box]$ restorecon -R -v -F /home/user`
+* From Xubuntu-Lan, on a web browser, access **http://10.0.6.100:8080/~user**
+
+* The most important takeaways in general from this lab are the SELinux commands that were learned.
+
+`getsebool` allows one to see the boolean settings (i.e. httpd_enable_homedirs). One can change them to on/off and then add `-P` if they want it to be permanent (on reboot).
+
+`setsebool [boolean setting] [on/off]` is the command to change them (i.e. `setsebool httpd_enable_homedirs on -P`).
+
+`semanage fcontext -a -t [SELinux Type] [path]` allows one to change the SELinux Type of a directory/file's context. Adding `-s [SELinux User]` changes the SELinux User in addition to the type. (i.e. `-t httpd_sys_content_t -s unconfined_u /home/user/public_html`.
+
+`restorecon -v [path]` updates the contexts if the admin has changed any. Adding `-R` does it recursively and adding `-F` forces the change.
+
+`semanage port -l` lists the ports and their SELinux contexts (i.e. `semanage port -l | grep ssh`). 
+
+`semanage port -a -t [port context] -p [protocol] [number]` changes the context for a port, but only adds the port number on top of the default. (i.e. `semanage port -a -t ssh_port_t -p tcp 2222` changes the `ssh_port_t` to `tcp 2222,22` because the default is already 22.
+
+`semanage login -l` lists all of the users and their mapped SELinux user.
+
+`semanage login -a -s [SELinux user] [Linux user]` changes a user's mapped SELinux user (i.e. `semanage login -a -s guest_u guestuser` the result would be `guest_u:guest_r:guest_t:s0`). 
+
+`setsebool guest_exec_content off -P` is a version of `setsebool` that will stop SELinux user 'guest_u' from executing content.
+
+Or, for example, changing a user account that is a sudo user to a 'user_u' via `semanage login -a -s user_u user` will automatically stop that sudo user from being able to use 'su'.
