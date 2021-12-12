@@ -73,7 +73,7 @@ So it just helped me figure it out.
 * As such, the VyOS Configuration on the wiki and the inventory have both been updated to reflect the new inventory.
 
 ## 11/22/2021
-* Started the wireguard lab, which included following the lab instructions in the sample documentation. This took a step by step of going through the AWS website. The instructions are not very clear, although I'm unsure whether that is purposeful or not (for challenge reasons). 
+* Started the wireguard lab, which included following the lab instructions in the sample documentation. This took a step by step of going through the AWS website. 
 * The connection between 101.1 and 101.2 has been iffy at best, and I'm unsure what is causing the problem but sometimes they can't ping each other and sometimes they can. I initially thought I simply had to repeat the 
 
 `ip link set wg0 up` 
@@ -84,10 +84,58 @@ on both machines, or maybe the
 
 command that it says to do to configure the boxes as each other's peers. I have not found a conclusion as to whether repeating those commands helps with the possible connection issues. 
 
+Besides that, the commands are as follows:
+
+For both machines:
+
+```
+sudo apt-get update
+sudo apt-get install wireguard
+sudo -i
+cd /etc/wireguard
+umask 077; wg genkey | tee privatekey | wg pubkey > publickey
+```
+
+On AWS specifically:
+```
+ip link add wg0 type wireguard
+ip addr add 10.0.101.1/24 dev wg0
+wg set wg0 private-key [privatekey]
+wg set wg0 listen-port 51900
+ip link set wg0 up
+```
+
+It's the same for xubuntu-lan except the ip is 10.0.101.2 and the privatekey is xubuntu-lan's privatekey.
+
+On AWS:
+
+`wg set wg0 peer [xubuntu-lan publickey] allowed-ips 10.0.101.2/32 endpoint 10.0.5.6:51900`
+
+On xubuntu-lan:
+
+`wg set wg0 peer [AWS publickey] allowed-ips 10.0.101.1/32 endpoint ec2-3-93-197-229.compute-1.amazonaws.com:51900`
+
+Then I added a UDP 51900 inbound security rule and saved the configurations for AWS and xubuntu-lan.
+
+The final wg0.conf files looked like this:
+
+[photo]
+
+I had added the 10.0.6.0/24 to AWS so that it could reach rocky01, and also the PostUp/PostDown rules for both AWS and xubuntu-lan so that xubuntu-lan could forward rocky01 (and thus AWS would reach rocky01 through xubuntu-lan).
+
+I also turned on forwarding in xubuntu-lan by using
+
+```
+sysctl -w net.ipv4.ip_forward=1
+sysctl -p
+```
+
+I was able to check that it maintained the '1' by using `sysctl -n net.ipv4.ip_forward`.
+
 ## 11/29/2021
 * I had encountered the connection issue when attempting the Connectivity Test of ssh'ing from AWS to the xubuntu-lan box, but it appeared to magically fix itself as I re-checked the wg0.conf's and the other commands that I input before the test. I was successful also in the xubuntu-lan to aws-peer arbitrary port connection. I am now struggling more with the xubuntu-lan forwarding of rocky1. The instructions are less clear for this only because it says:
 
-* "on xubuntu-lan create a post up and down rules" and then it says what to input. However, checking the final wg0.conf's shows that the rules should also be on the aws-peer. I just don't think those instructions are very clear. It should just say "on both boxes" if it's supposed to be on both boxes.
+* "on xubuntu-lan create a post up and down rules" and then it says what to input. However, checking the final wg0.conf's shows that the rules should also be on the aws-peer. It should just say "on both boxes" if it's supposed to be on both boxes.
 * I found a little mistake in aws's wg0.conf but that didn't fix the problem.
 
 ### Mini 12/09/2021 Update
