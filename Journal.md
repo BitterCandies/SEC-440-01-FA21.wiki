@@ -119,7 +119,7 @@ Then I added a UDP 51900 inbound security rule and saved the configurations for 
 
 The final wg0.conf files looked like this:
 
-[photo]
+![wireguard](https://github.com/BitterCandies/SEC-440-01-FA21/blob/main/wireguardlab.jpg)
 
 I had added the 10.0.6.0/24 to AWS so that it could reach rocky01, and also the PostUp/PostDown rules for both AWS and xubuntu-lan so that xubuntu-lan could forward rocky01 (and thus AWS would reach rocky01 through xubuntu-lan).
 
