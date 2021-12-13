@@ -240,3 +240,4 @@ I probably missed something but this is all I can think of. I had a surprising p
 
 ## 12/13/2021
 * I started and finished the Windows Admin Center lab. There's not much to say on it. I downloaded the file on mgmt01, used the fileshare to get it onto fs01, and then installed it and added the servers and pcs (fs01, mgmt01, and wks01). To get Active Directory and DNS, I went to the settings (gear icon) and then extensions, and then I installed the 2 extensions for those services. To try to get it to connect to wks01, I tried to enable the remote desktop and also the Windows Remote Management firewall rules on wks01, but that didn't help?
+* As for how I feel about Windows Admin Center, I don't really care for it. It doesn't seem any more secure, and if anything, it has the potential to be worse. I can understand the convenience but convenience can come at a cost.
