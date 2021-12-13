@@ -211,8 +211,13 @@ Flask-Login==0.4.1
 
 `$ pip3 install -r requirements.txt`
 
-Once that is done, go to Github > Settings > Developer Settings > OAuth > Create a 
-After that, in [Source](https://github.com/BitterCandies/SEC-440-01-FA21/tree/main/oauth-lab/source) are the most important files, [app.py](https://github.com/BitterCandies/SEC-440-01-FA21/tree/main/oauth-lab/source/app.py) and creds.json. cred.json can't be shared on here, but I'll put in the example that Devin had:
+Once that is done, go to Github > Settings > Developer Settings > OAuth Apps > Create a new OAuth App
+
+Fill in the Application name (for xubuntu-lan, I named mine oauth-f21-tao-dev), the Homepage URL (https://127.0.0.1:5000), and the Authorization callback URL (https://127.0.0.1:5000/callback).
+
+Generate a new Client Secret. MAKE SURE YOU WRITE IT DOWN OR SAVE IT SOMEWHERE, YOU CAN'T SEE IT AGAIN ONCE YOU'RE DONE WITH EVERYTHING.
+
+After that, on xubuntu-lan, in the oauth-lab directory, create the directory 'source'. Inside [Source](https://github.com/BitterCandies/SEC-440-01-FA21/tree/main/oauth-lab/source) are the most important files, [app.py](https://github.com/BitterCandies/SEC-440-01-FA21/tree/main/oauth-lab/source/app.py) and creds.json. creds.json can't be shared on here, but I'll put in the example that Devin had:
 
 ```
 {
@@ -223,4 +228,10 @@ After that, in [Source](https://github.com/BitterCandies/SEC-440-01-FA21/tree/ma
 }
 ```
 
-Replace potato with the client_id from 
+Replace potato with the client_id from the OAuth App that you created for xubuntu-lan (the development app). Replace carrot with the client_secret. If you did not save it the first time, you'll have to delete the old one and remake it, this time saving it so you can enter it into creds.json.
+
+Now do `$ python3 app.py`. It should start hosting something. On a private Firefox browser, use the Homepage URL that you set earlier in the OAuth App. This should just be "https://127.0.0.1:5000". It will request a github login (with or without 2FA). Once you're logged in, it should show the proper profile text information. 
+
+As for AWS Peer, create a new Ubuntu 20.04 instance with default everything and the free version t2 micro. Save the ec2-blahblahblah-compute-1.amazonaws.com information. In the security group, add custom TCP 5000 for the Inbound rules. On xubuntu-lan, ssh to the new AWS box. Everything that  you did for the xubuntu-lan box, do now for the AWS box. There are only two changes to make. In app.py, the last line of the file says `app.run(ssl_context="adhoc")`. Change it to instead say `app.run(ssl_context="adhoc", host="0.0.0.0")`. Additionally, when creating the OAuth App for AWS, change the Homepage URL and Authorization Callback URL to `https://ec2-blahblahblah-compute-1.amazonaws.com:5000` (add the `/callback/` respectively). This way when you host app.py and access the Firefox page from xubuntu-lan, you'll be using the ec2 information and it will properly connect.
+
+I probably missed something but this is all I can think of. I had a surprising problem trying to push my github repo from xubuntu-lan because github doesn't take password authorization. This meant that I had to login to github on firefox on xubuntu-lan and create a personal access token from Settings > Developer Settings > Personal Access Tokens > New Token. I copied the token and pasted it into the 'password' portion of the credentials for pushing the github repo changes.
