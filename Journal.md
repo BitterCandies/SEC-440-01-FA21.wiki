@@ -199,7 +199,7 @@ $ pip3 install wheel
 $ vi requirements.txt
 ```
 
-[Requirements.txt]():
+[Requirements.txt](https://github.com/BitterCandies/SEC-440-01-FA21/tree/main/oauth-lab/requirements.txt):
 ```
 requests==2.21.0
 Flask==1.0.2
@@ -212,7 +212,7 @@ Flask-Login==0.4.1
 `$ pip3 install -r requirements.txt`
 
 Once that is done, go to Github > Settings > Developer Settings > OAuth > Create a 
-After that, in [Source]() are the most important files, [app.py]() and creds.json. cred.json can't be shared on here, but I'll put in the example that Devin had:
+After that, in [Source](https://github.com/BitterCandies/SEC-440-01-FA21/tree/main/oauth-lab/source) are the most important files, [app.py](https://github.com/BitterCandies/SEC-440-01-FA21/tree/main/oauth-lab/source/app.py) and creds.json. cred.json can't be shared on here, but I'll put in the example that Devin had:
 
 ```
 {
