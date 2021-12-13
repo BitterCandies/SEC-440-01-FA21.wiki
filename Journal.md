@@ -183,3 +183,44 @@ I was able to check that it maintained the '1' by using `sysctl -n net.ipv4.ip_f
 `setsebool guest_exec_content off -P` is a version of `setsebool` that will stop SELinux user 'guest_u' from executing content.
 
 Or, for example, changing a user account that is a sudo user to a 'user_u' via `semanage login -a -s user_u user` will automatically stop that sudo user from being able to use 'su'.
+
+## 12/12/2021
+* I started and finished the Federated Identity lab. It was surprisingly confusing, but only because it seemed a little bit out of order? Either way, the first step was setting up the Flask venv on xubuntu-lan. 
+
+```
+$ sudo apt update
+$ sudo apt install -y build-essential python3-pip libffi-dev python3-dev python3-setuptools libssl-dev
+$ sudo apt install python3.8-venv
+$ mkdir oauth-lab
+$ cd oauth-lab/
+$ python3 -m venv venv
+$ source venv/bin/activate
+$ pip3 install wheel
+$ vi requirements.txt
+```
+
+[Requirements.txt]():
+```
+requests==2.21.0
+Flask==1.0.2
+oauthlib==3.0.1
+requests_oauthlib
+pyOpenSSL==19.0.0
+Flask-Login==0.4.1
+```
+
+`$ pip3 install -r requirements.txt`
+
+Once that is done, go to Github > Settings > Developer Settings > OAuth > Create a 
+After that, in [Source]() are the most important files, [app.py]() and creds.json. cred.json can't be shared on here, but I'll put in the example that Devin had:
+
+```
+{
+   "client_id": "potato"
+   "client_secret": "carrot"
+   "authorization_base_url": "https://github.com/login/oauth/authorize",
+   "token_url": "https://github.com/login/oauth/access_token"
+}
+```
+
+Replace potato with the client_id from 
